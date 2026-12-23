@@ -1,0 +1,15 @@
+Package: twinhues
+Title: Finds Groups in a Plot That Look the Same to Colour Blind People
+Version: 0.1.0
+Authors@R: person("Z00mggwp", email = "158558537+z00mggwp@users.noreply.github.com", role = c("aut", "cre"))
+Description: Takes a finished 'ggplot2' plot and names the groups that people
+    with colour blindness, or readers of a black and white print, can not tell
+    apart. Knows when shape, line type, place or panel tell the groups apart
+    as well, and suggests colours that work.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1)
+Imports: farver, ggplot2 (>= 3.4.0), grid, grDevices, stats
+Suggests: colorspace
+URL: https://github.com/z00mggwp/twinhues
+BugReports: https://github.com/z00mggwp/twinhues/issues

@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    name: R ${{ matrix.r }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, r: release }
+          - { os: ubuntu-latest, r: devel }
+          - { os: ubuntu-latest, r: '4.2' }
+          - { os: windows-latest, r: release }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: '${{ matrix.r }}', use-public-rspm: true }
+      - run: Rscript -e 'install.packages(c("ggplot2", "farver", "colorspace"))'
+      - run: |
+          R CMD build .
+          R CMD check --no-manual --as-cran twinhues_*.tar.gz || { cat twinhues.Rcheck/00install.out twinhues.Rcheck/tests/*.Rout.fail; exit 1; }
+          cat twinhues.Rcheck/tests/*.Rout
+          ! grep -E '(WARNING|ERROR)$' twinhues.Rcheck/00check.log
+        shell: bash
+        env: { _R_CHECK_CRAN_INCOMING_: 'false' }

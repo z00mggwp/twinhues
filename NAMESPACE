@@ -1,0 +1,3 @@
+export(twinhues, see_as)
+S3method(print, twinhues)
+S3method(print, twinhues_view)
