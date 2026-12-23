@@ -1,6 +1,7 @@
+^docs$
+^tools$
+^CONTRIBUTING\.md$
+^CHANGELOG\.md$
 ^LICENSE\.md$
 ^\.github$
-^docs$
-^CONTRIBUTING\.md$
 ^\.gitattributes$
-^tools$
