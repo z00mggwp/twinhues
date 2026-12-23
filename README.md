@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # twinhues
 
 About 1 in 12 men sees some of the colours in your plot as the same colour. twinhues tells you which groups they mix up, and gives you colours that work.
